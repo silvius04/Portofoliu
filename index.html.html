@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-portofoliu · Bogdana Păun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f5f0e6;
+    --paper-2:#ede5d3;
+    --ink:#1a1814;
+    --ink-soft:#3a342b;
+    --muted:#7a7062;
+    --rule:#c9bfa8;
+    --gold:#a8842a;
+    --gold-deep:#7a5e1c;
+    --bordeaux:#6b1f2a;
+    --shadow:rgba(40,30,15,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Crimson Pro',Georgia,serif;
+    background:var(--paper);
+    color:var(--ink);
+    font-size:18px;
+    line-height:1.7;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(168,132,42,.03) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(107,31,42,.025) 0%, transparent 40%);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  /* paper grain */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    pointer-events:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    z-index:1;
+    mix-blend-mode:multiply;
+  }
+
+  /* LAYOUT */
+  .layout{
+    display:grid;
+    grid-template-columns:280px 1fr;
+    max-width:1400px;
+    margin:0 auto;
+    position:relative;
+    z-index:2;
+  }
+
+  /* SIDEBAR */
+  aside{
+    position:sticky;
+    top:0;
+    height:100vh;
+    padding:48px 32px 32px 48px;
+    border-right:1px solid var(--rule);
+    display:flex;
+    flex-direction:column;
+    overflow-y:auto;
+  }
+  .brand{
+    margin-bottom:48px;
+  }
+  .brand .small-cap{
+    font-family:'Crimson Pro',serif;
+    font-size:11px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  .brand h1{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;
+    font-size:32px;
+    line-height:1.1;
+    letter-spacing:-.01em;
+    color:var(--ink);
+  }
+  .brand h1 em{
+    font-style:italic;
+    color:var(--gold-deep);
+    font-weight:400;
+  }
+  .ornament{
+    margin:18px 0 0;
+    color:var(--gold);
+    font-size:14px;
+    letter-spacing:.4em;
+  }
+
+  nav.toc{
+    margin-top:8px;
+  }
+  nav.toc .toc-label{
+    font-size:10px;
+    letter-spacing:.35em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  nav.toc .toc-label::after{
+    content:"";flex:1;height:1px;background:var(--rule);
+  }
+  nav.toc ol{
+    list-style:none;
+    counter-reset:toc;
+  }
+  nav.toc li{
+    counter-increment:toc;
+    margin-bottom:12px;
+  }
+  nav.toc a{
+    display:block;
+    text-decoration:none;
+    color:var(--ink-soft);
+    padding:6px 0;
+    font-family:'Cormorant Garamond',serif;
+    font-size:18px;
+    line-height:1.3;
+    transition:color .25s, transform .25s;
+    position:relative;
+    padding-left:34px;
+  }
+  nav.toc a::before{
+    content:counter(toc,upper-roman);
+    position:absolute;
+    left:0;
+    top:6px;
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:13px;
+    color:var(--gold);
+    width:26px;
+  }
+  nav.toc a:hover{
+    color:var(--bordeaux);
+    transform:translateX(3px);
+  }
+  nav.toc a.active{
+    color:var(--bordeaux);
+    font-weight:500;
+  }
+  nav.toc a.active::before{
+    color:var(--bordeaux);
+  }
+
+  .sidebar-foot{
+    margin-top:auto;
+    padding-top:28px;
+    border-top:1px solid var(--rule);
+    font-size:12px;
+    color:var(--muted);
+    font-style:italic;
+    line-height:1.5;
+  }
+
+  /* MAIN */
+  main{
+    padding:80px 80px 120px;
+    max-width:820px;
+  }
+
+  section{
+    padding:60px 0 40px;
+    border-bottom:1px solid var(--rule);
+    scroll-margin-top:40px;
+  }
+  section:last-of-type{border-bottom:none}
+
+  .section-no{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:14px;
+    color:var(--gold);
+    letter-spacing:.2em;
+    margin-bottom:20px;
+    display:block;
+  }
+  h2.section-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:64px;
+    line-height:1;
+    font-weight:500;
+    letter-spacing:-.015em;
+    margin-bottom:8px;
+    color:var(--ink);
+  }
+  h2.section-title em{font-style:italic;color:var(--gold-deep);font-weight:400}
+  .section-sub{
+    font-style:italic;
+    color:var(--muted);
+    font-size:18px;
+    margin-bottom:48px;
+    padding-bottom:24px;
+    border-bottom:1px solid var(--rule);
+  }
+
+  h3{
+    font-family:'Cormorant Garamond',serif;
+    font-size:32px;
+    font-weight:500;
+    line-height:1.15;
+    margin:36px 0 14px;
+    color:var(--ink);
+  }
+  h3 em{font-style:italic;color:var(--gold-deep)}
+  h4{
+    font-family:'Cormorant Garamond',serif;
+    font-size:22px;
+    font-weight:600;
+    line-height:1.25;
+    margin:28px 0 10px;
+    color:var(--ink-soft);
+    letter-spacing:.005em;
+  }
+
+  p{
+    margin-bottom:1.1em;
+    text-align:justify;
+    hyphens:auto;
+  }
+  p.lead{
+    font-size:22px;
+    line-height:1.55;
+    color:var(--ink-soft);
+    text-align:left;
+    font-style:italic;
+    margin-bottom:1.5em;
+    border-left:2px solid var(--gold);
+    padding-left:24px;
+  }
+  /* drop cap on first paragraph of intro section */
+  #despre p.first::first-letter{
+    font-family:'Cormorant Garamond',serif;
+    font-size:5em;
+    line-height:.85;
+    float:left;
+    margin:6px 10px 0 0;
+    color:var(--bordeaux);
+    font-weight:600;
+  }
+
+  ul,ol{margin:.4em 0 1.2em 1.4em}
+  ul li,ol li{margin-bottom:.5em;padding-left:6px}
+  ul li::marker{color:var(--gold)}
+
+  blockquote{
+    border-left:3px solid var(--gold);
+    padding:6px 0 6px 24px;
+    margin:24px 0;
+    font-style:italic;
+    color:var(--ink-soft);
+  }
+
+  /* Cover / hero */
+  .hero{
+    padding:64px 0 40px;
+    border-bottom:1px solid var(--rule);
+    margin-bottom:0;
+    text-align:left;
+    position:relative;
+  }
+  .hero .label{
+    font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);margin-bottom:24px;
+  }
+  .hero h1.cover{
+    font-family:'Cormorant Garamond',serif;
+    font-size:96px;
+    line-height:.95;
+    font-weight:500;
+    letter-spacing:-.025em;
+    margin-bottom:18px;
+  }
+  .hero h1.cover em{font-style:italic;color:var(--gold-deep);font-weight:400}
+  .hero .tagline{
+    font-style:italic;
+    font-size:24px;
+    color:var(--ink-soft);
+    margin-bottom:48px;
+    max-width:560px;
+  }
+  .hero .meta{
+    display:flex;
+    gap:48px;
+    flex-wrap:wrap;
+    font-size:14px;
+    color:var(--muted);
+    border-top:1px solid var(--rule);
+    padding-top:24px;
+  }
+  .hero .meta div span{
+    display:block;
+    font-size:10px;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:var(--gold-deep);
+    margin-bottom:4px;
+  }
+  .hero .meta div strong{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;
+    font-size:18px;
+    color:var(--ink);
+  }
+
+  /* Resource cards */
+  .res-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:24px;
+    margin:32px 0;
+  }
+  .res-card{
+    border:1px solid var(--rule);
+    background:rgba(255,253,247,.4);
+    padding:28px 32px;
+    position:relative;
+    transition:transform .3s, box-shadow .3s, border-color .3s;
+  }
+  .res-card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 32px var(--shadow);
+    border-color:var(--gold);
+  }
+  .res-card .tag{
+    font-size:10px;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:var(--gold-deep);
+    margin-bottom:8px;
+  }
+  .res-card .tag.ai{color:var(--bordeaux)}
+  .res-card h4{
+    margin:0 0 6px;
+    font-size:24px;
+  }
+  .res-card .meta-line{
+    font-size:13px;
+    color:var(--muted);
+    font-style:italic;
+    margin-bottom:14px;
+  }
+  .res-card p{
+    margin-bottom:16px;
+    font-size:16px;
+    text-align:left;
+  }
+  .res-card .open-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:13px;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--ink);
+    text-decoration:none;
+    border-bottom:1px solid var(--gold);
+    padding-bottom:3px;
+    background:none;
+    border-top:none;border-left:none;border-right:none;
+    cursor:pointer;
+    font-family:'Crimson Pro',serif;
+    transition:color .25s, border-color .25s;
+  }
+  .res-card .open-btn:hover{color:var(--bordeaux);border-color:var(--bordeaux)}
+
+  /* Modal for resource details */
+  .modal-backdrop{
+    position:fixed;inset:0;
+    background:rgba(26,24,20,.5);
+    backdrop-filter:blur(4px);
+    z-index:100;
+    display:none;
+    align-items:flex-start;
+    justify-content:center;
+    padding:5vh 5vw;
+    overflow-y:auto;
+  }
+  .modal-backdrop.open{display:flex}
+  .modal{
+    background:var(--paper);
+    max-width:800px;
+    width:100%;
+    padding:56px 64px;
+    border:1px solid var(--rule);
+    box-shadow:0 30px 80px rgba(0,0,0,.25);
+    position:relative;
+    border-radius:2px;
+  }
+  .modal-close{
+    position:absolute;
+    top:24px;right:28px;
+    background:none;border:none;
+    font-family:'Cormorant Garamond',serif;
+    font-size:32px;
+    color:var(--muted);
+    cursor:pointer;
+    line-height:1;
+  }
+  .modal-close:hover{color:var(--bordeaux)}
+  .modal h3{margin-top:0}
+  .modal .modal-tag{
+    font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:12px;
+  }
+  .modal .modal-tag.ai{color:var(--bordeaux)}
+
+  /* Prompt block */
+  .prompt-box{
+    background:#fbf6ec;
+    border-left:3px solid var(--bordeaux);
+    padding:20px 24px;
+    margin:18px 0 24px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    line-height:1.6;
+    color:var(--ink-soft);
+    white-space:pre-wrap;
+    border-radius:1px;
+  }
+  .prompt-meta{
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:8px;
+    font-family:'JetBrains Mono',monospace;
+    text-transform:uppercase;
+    letter-spacing:.15em;
+  }
+
+  /* Quintet display */
+  .quintet{
+    text-align:center;
+    font-style:italic;
+    margin:24px auto;
+    padding:24px;
+    border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+    max-width:400px;
+    line-height:2;
+  }
+  .quintet-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:14px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--gold-deep);
+    margin-bottom:14px;
+    font-style:normal;
+  }
+
+  /* Quiz items */
+  .quiz-item{
+    margin:24px 0;
+    padding:20px 24px;
+    border:1px solid var(--rule);
+    border-radius:2px;
+    background:rgba(255,253,247,.5);
+  }
+  .quiz-item .q{
+    font-weight:500;
+    margin-bottom:12px;
+    font-size:17px;
+  }
+  .quiz-item .q .num{
+    color:var(--gold-deep);
+    font-style:italic;
+    margin-right:8px;
+    font-family:'Cormorant Garamond',serif;
+  }
+  .quiz-item ul{list-style:none;margin:0;padding:0}
+  .quiz-item ul li{margin:0;padding:6px 0 6px 28px;position:relative;font-size:16px}
+  .quiz-item ul li::before{
+    content:attr(data-letter);
+    position:absolute;left:0;top:6px;
+    font-style:italic;color:var(--muted);
+    font-family:'Cormorant Garamond',serif;
+  }
+  .quiz-item ul li.correct{color:var(--bordeaux);font-weight:500}
+  .quiz-item ul li.correct::after{content:" ✓";color:var(--gold-deep);font-weight:700}
+
+  /* Reading sheet section in modal */
+  .sheet-section{
+    margin:24px 0;
+  }
+  .sheet-section h5{
+    font-family:'Cormorant Garamond',serif;
+    font-size:20px;
+    color:var(--bordeaux);
+    margin-bottom:10px;
+    font-weight:500;
+    letter-spacing:.005em;
+  }
+  .sheet-section h5 .stage{
+    font-style:italic;
+    font-size:13px;
+    color:var(--muted);
+    margin-left:8px;
+    font-weight:400;
+  }
+
+  /* Tag for IA contribution */
+  .contrib-list li{margin-bottom:10px}
+  .contrib-list li strong{color:var(--bordeaux)}
+
+  /* Interest list */
+  .interests{
+    margin:24px 0;
+    padding-left:0;
+    list-style:none;
+  }
+  .interests li{
+    padding:14px 0;
+    border-bottom:1px dotted var(--rule);
+    display:flex;
+    align-items:baseline;
+    gap:18px;
+  }
+  .interests li:last-child{border-bottom:none}
+  .interests .key{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    color:var(--gold-deep);
+    min-width:200px;
+    font-size:18px;
+  }
+
+  /* Closing flourish */
+  .colophon{
+    text-align:center;
+    margin:80px 0 0;
+    padding:32px 0 0;
+    border-top:1px solid var(--rule);
+    color:var(--muted);
+    font-style:italic;
+    font-size:14px;
+  }
+  .colophon .ornament{
+    color:var(--gold);
+    font-size:12px;
+    letter-spacing:.4em;
+    margin-bottom:14px;
+  }
+
+  /* Mobile */
+  .menu-toggle{display:none}
+
+  @media (max-width:980px){
+    .layout{grid-template-columns:1fr}
+    aside{
+      position:fixed;
+      top:0;left:-100%;
+      width:280px;
+      height:100vh;
+      background:var(--paper);
+      z-index:50;
+      transition:left .3s;
+      box-shadow:0 0 40px rgba(0,0,0,.15);
+    }
+    aside.open{left:0}
+    main{padding:80px 32px 80px}
+    .menu-toggle{
+      display:block;
+      position:fixed;
+      top:20px;right:20px;
+      z-index:60;
+      background:var(--paper);
+      border:1px solid var(--rule);
+      width:48px;height:48px;
+      border-radius:50%;
+      cursor:pointer;
+      font-family:'Cormorant Garamond',serif;
+      font-size:22px;
+      color:var(--ink);
+      box-shadow:0 4px 16px rgba(0,0,0,.1);
+    }
+    .hero h1.cover{font-size:60px}
+    h2.section-title{font-size:44px}
+    .modal{padding:40px 28px}
+  }
+
+  @media (max-width:560px){
+    main{padding:80px 22px 80px}
+    .hero h1.cover{font-size:44px}
+    h2.section-title{font-size:34px}
+    h3{font-size:24px}
+    body{font-size:17px}
+    .modal{padding:32px 20px}
+    .prompt-box{padding:16px;font-size:12px}
+  }
+
+  /* fade-in on scroll */
+  .reveal{
+    opacity:0;
+    transform:translateY(20px);
+    transition:opacity .8s ease, transform .8s ease;
+  }
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" id="menuToggle" aria-label="Meniu">☰</button>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="small-cap">E-portofoliu</div>
+      <h1>Bogdana <em>Păun</em></h1>
+      <div class="ornament">❦ ❦ ❦</div>
+    </div>
+    <nav class="toc">
+      <div class="toc-label">Cuprins</div>
+      <ol>
+        <li><a href="#acasa" class="active">Întâmpinare</a></li>
+        <li><a href="#despre">Despre mine</a></li>
+        <li><a href="#clasice">Resurse clasice</a></li>
+        <li><a href="#ia">Resurse cu IA</a></li>
+        <li><a href="#reflectie">Reflecție</a></li>
+      </ol>
+    </nav>
+    <div class="sidebar-foot">
+      Facultatea de Litere<br>
+      Limba și literatura română —<br>Limba și literatura engleză<br>
+      Anul al III-lea · Mai 2026
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- HERO -->
+    <section id="acasa" class="hero reveal">
+      <div class="label">E-portofoliu didactic</div>
+      <h1 class="cover">Resurse pentru o <em>lectură vie</em>.</h1>
+      <p class="tagline">Materiale digitale pentru predarea limbii și literaturii române la gimnaziu — clasele V–VIII.</p>
+      <div class="meta">
+        <div><span>Autor</span><strong>Bogdana (Anna) Păun</strong></div>
+        <div><span>An</span><strong>III · Litere</strong></div>
+        <div><span>Disciplină</span><strong>Limba și literatura română</strong></div>
+        <div><span>Nivel</span><strong>Gimnaziu (V–VIII)</strong></div>
+      </div>
+    </section>
+
+    <!-- DESPRE MINE -->
+    <section id="despre" class="reveal">
+      <span class="section-no">II · Capitol</span>
+      <h2 class="section-title">Despre <em>mine</em></h2>
+      <p class="section-sub">Cine sunt, de ce vreau să predau și ce mă preocupă.</p>
+
+      <h3>Cine sunt</h3>
+      <p class="first">Mă numesc Bogdana Păun (Anna) și sunt studentă în anul al III-lea la Facultatea de Litere, specializarea Limbă și literatură română — Limbă și literatură engleză. Acest e-portofoliu reunește resurse digitale pe care le-am creat și selectat pentru activitatea didactică la nivel gimnazial, atât prin metode clasice, cât și folosind instrumente de inteligență artificială generativă.</p>
+
+      <h3>De ce vreau <em>să predau</em></h3>
+      <p>M-am îndrăgostit de literatură copil fiind — în clasa a III-a am citit prima carte —, datorită unei învățătoare minunate, pasionată ea însăși de romane. De atunci, lectura a fost pentru mine un fel de a doua casă, iar dorința de a deveni profesoară s-a născut firesc, din convingerea că un text bine ales și o întrebare bine formulată pot schimba felul în care un copil privește lumea.</p>
+      <p>Cred că rolul profesorului de literatură nu este doar acela de a transmite informații despre texte, ci de a deschide, ca o ușă, accesul la o experiență — la frumusețea unei pagini, la ritmul unui vers, la întrebarea care rămâne după ce ai închis cartea. Vreau să fiu, pentru elevii mei, ceea ce a fost învățătoarea mea pentru mine.</p>
+
+      <h3>Interese profesionale</h3>
+      <ul class="interests">
+        <li><span class="key">Literatură universală</span><span>Gabriel García Márquez și realismul magic latino-american</span></li>
+        <li><span class="key">Literatură americană</span><span>poezia și proza confesivă a Sylviei Plath</span></li>
+        <li><span class="key">Poezie română contemporană</span><span>Nichita Stănescu și Ana Blandiana</span></li>
+        <li><span class="key">Didactica lecturii</span><span>formarea cititorului la vârsta gimnazială</span></li>
+        <li><span class="key">IA în educație</span><span>integrarea responsabilă a IA generative în predare</span></li>
+      </ul>
+
+      <h3>Despre acest portofoliu</h3>
+      <p>Portofoliul de față este structurat în trei capitole de lucru: resurse educaționale clasice (fișe de lectură construite fără asistență IA), resurse realizate cu IA generativă (cu prompturile folosite și contribuția personală documentate detaliat) și o secțiune de reflecție profesională asupra întregului proces.</p>
+
+      <blockquote>
+        „A citi înseamnă a împrumuta, a crea din lectură înseamnă a plăti datoria.”<br>
+        <span style="font-size:14px;color:var(--muted);font-style:normal">— Georg Christoph Lichtenberg</span>
+      </blockquote>
+    </section>
+
+    <!-- RESURSE CLASICE -->
+    <section id="clasice" class="reveal">
+      <span class="section-no">III · Capitol</span>
+      <h2 class="section-title">Resurse <em>clasice</em></h2>
+      <p class="section-sub">Două fișe construite fără asistență IA, pentru clasele a V-a și a VII-a.</p>
+
+      <div class="res-grid">
+
+        <!-- Card 1 -->
+        <article class="res-card">
+          <div class="tag">Fișă de lectură</div>
+          <h4>Ion Creangă — „La cireșe”</h4>
+          <div class="meta-line">Clasa a V-a · 50 minute · Lectură ghidată</div>
+          <p>Activitate de citire ghidată în cinci pași — de la o anticipare personală până la o sarcină de redactare creativă. Vizează competențele 1.2, 2.1, 3.1 și 4.4 din programa de gimnaziu.</p>
+          <button class="open-btn" data-modal="m-creanga">Deschide fișa →</button>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="res-card">
+          <div class="tag">Fișă de lectură</div>
+          <h4>Nichita Stănescu — „Emoție de toamnă”</h4>
+          <div class="meta-line">Clasa a VII-a · 50 minute · Text liric</div>
+          <p>Lectură interpretativă a textului liric, cu intrare prin experiența personală a elevului, identificarea figurilor de stil într-un tabel structurat și un exercițiu propriu de creație lirică.</p>
+          <button class="open-btn" data-modal="m-nichita">Deschide fișa →</button>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- RESURSE CU IA -->
+    <section id="ia" class="reveal">
+      <span class="section-no">IV · Capitol</span>
+      <h2 class="section-title">Resurse cu <em>IA generativă</em></h2>
+      <p class="section-sub">Două materiale construite cu ChatGPT și Claude — fiecare cu prompt, contribuție personală și notă de transparență.</p>
+
+      <div class="res-grid">
+
+        <article class="res-card">
+          <div class="tag ai">Cu IA · ChatGPT-5</div>
+          <h4>Cvintete pentru Bacovia</h4>
+          <div class="meta-line">Clasa a VII-a · activitate de fixare</div>
+          <p>Set de cvintete-model pornind de la simbolismul bacovian, generate inițial cu IA și apoi selectate, corectate și adaptate pentru elevii de gimnaziu.</p>
+          <button class="open-btn" data-modal="m-cvintete">Vezi materialul →</button>
+        </article>
+
+        <article class="res-card">
+          <div class="tag ai">Cu IA · Claude</div>
+          <h4>Quiz interactiv „Cine spune?”</h4>
+          <div class="meta-line">Clasa a V-a · activitate de gamificare</div>
+          <p>Quiz cu 8 itemi de tip alegere multiplă pentru fixarea cunoștințelor despre „Amintiri din copilărie”, gândit pentru încărcare în Kahoot sau Wordwall.</p>
+          <button class="open-btn" data-modal="m-quiz">Vezi quiz-ul →</button>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- REFLECTIE -->
+    <section id="reflectie" class="reveal">
+      <span class="section-no">V · Capitol final</span>
+      <h2 class="section-title">Reflecție <em>profesională</em></h2>
+      <p class="section-sub">Despre construirea acestui portofoliu și ce am învățat din proces.</p>
+
+      <h3>Ce am învățat din proces</h3>
+      <p>Construirea acestui e-portofoliu mi-a arătat, în primul rând, distanța dintre a ști literatură și a ști să o predai. Cunosc bine textele canonice — Creangă, Bacovia, Nichita —, însă faptul de a transforma o pagină de Stănescu într-o fișă de 50 de minute, gândită pentru un copil de 13 ani care poate nu a citit niciodată o poezie cu plăcere, este un exercițiu cu totul diferit. Am descoperit că didactica nu este „mai puțin” decât critica literară, ci o altfel de critică: una care se face din partea celuilalt, gândindu-se constant la momentul în care o întrebare e prea grea, prea ușoară, prea abstractă sau, dimpotrivă, suficient de bine calibrată cât să producă o descoperire.</p>
+      <p>În al doilea rând, am observat că alegerea textului-suport nu este neutră. Atunci când am ales fragmentul „La cireșe” pentru clasa a V-a, am făcut-o pentru că umorul și prospețimea limbii lui Creangă îmi par poarta cea mai potrivită spre lectură pentru un copil de această vârstă. Nichita Stănescu, dimpotrivă, m-a forțat să mă gândesc cum poți preda dificultatea fără să o tradezi: poezia „Emoție de toamnă” este greu accesibilă, însă tocmai imaginile ei surprinzătoare („crescutul de aripi”, „înecatul cuvintelor”) sunt pentru elevi un teritoriu de joc, dacă sunt invitați acolo cu răbdare.</p>
+
+      <h3>Despre folosirea <em>inteligenței artificiale</em></h3>
+      <p>Folosirea instrumentelor de IA generativă mi-a confirmat o intuiție și mi-a dezmințit alta. Intuiția confirmată este că IA poate fi un partener util pentru un profesor — accelerează etapa de „brainstorming”, oferă variante pe care apoi le poți selecta sau respinge, te ajută să formulezi rapid distractori plauzibili pentru un quiz. Nu mi-a luat din muncă, însă mi-a schimbat ritmul muncii: în loc să scriu de la zero, am evaluat, am corectat, am ales.</p>
+      <p>Intuiția dezmințită a fost că IA „o face bine” cât timp îi dai un prompt corect. Adevărul este că IA face suficient de bine cât să îți dea iluzia că face bine. La quiz-ul cu Creangă, am descoperit că modelul atribuise o replică „lui Goe” — un personaj din altă operă, din alt autor. Dacă aș fi încărcat itemul fără verificare în text, aș fi predat o eroare pe care apoi un elev mi-ar fi semnalat-o, pe drept, sau, mai grav, ar fi învățat-o ca atare. Lecția pe care o iau cu mine este aceasta: IA scrie convingător, dar profesorul rămâne responsabil pentru fiecare cuvânt care ajunge la elevii lui. Verificarea nu este opțională.</p>
+
+      <h3>Ce le voi spune elevilor mei</h3>
+      <p>Generația pe care o voi avea în față va folosi IA mai ușor și mai natural decât folosesc eu acum. De aceea, cred că nu pot ocoli subiectul, pretinzând că instrumentul nu există. Voi alege, în schimb, să le-l prezint deschis: cu fiecare resursă din portofoliul de față pe care o voi folosi efectiv la clasă, voi indica elevilor că am construit-o cu ajutorul unei aplicații IA și apoi am adaptat-o eu. Cred că această transparență îi va învăța, mai mult decât orice discurs, ce înseamnă utilizarea responsabilă a unei tehnologii: să o folosești, dar să rămâi tu autor al deciziei finale.</p>
+      <p>În același timp, voi continua să le cer elevilor exerciții de scriere pe hârtie, lectură fără ecran, memorare a unor poezii. Nu pentru că sunt nostalgică, ci pentru că ceva esențial în relația cu literatura se petrece în liniștea aceea în care un copil întoarce o pagină el însuși. IA nu poate înlocui acest gest, după cum nu poate înlocui întâlnirea cu un profesor pasionat.</p>
+
+      <h3>Ce mi-a confirmat <em>acest proiect</em></h3>
+      <p>La începutul carnetului meu de note pentru această sarcină, am scris numele învățătoarei mele de la clasele primare. Ea este motivul pentru care am citit prima carte la opt ani, motivul pentru care, mai târziu, am ales Litere. Lucrând la portofoliul acesta, mi-am dat seama că ceea ce vreau să fac, cu adevărat, este să fiu acel om pentru cineva. Un text bine ales, o întrebare bine pusă, un prompt bine gândit — toate acestea sunt instrumente. Restul, partea care contează cel mai mult, ține de prezență, de răbdare și de un tip de pasiune care nu se generează cu nicio aplicație.</p>
+
+      <div class="colophon">
+        <div class="ornament">❦ ❦ ❦</div>
+        „Adevărata educație este aceea care lasă urma unei întrebări, nu pe aceea a unui răspuns.”<br>
+        <span style="font-style:normal;color:var(--ink-soft);margin-top:8px;display:inline-block">— Bogdana (Anna) Păun</span>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ===== MODALS ===== -->
+
+<!-- MODAL CREANGĂ -->
+<div class="modal-backdrop" id="m-creanga">
+  <div class="modal">
+    <button class="modal-close" data-close>×</button>
+    <div class="modal-tag">Fișă de lucru · clasa a V-a · 50 min</div>
+    <h3>Ion Creangă — <em>„La cireșe”</em></h3>
+    <p style="color:var(--muted);font-style:italic;margin-bottom:24px">Fragment din „Amintiri din copilărie”. Lectură ghidată cu activități de anticipare, înțelegere și creație.</p>
+
+    <h4 style="color:var(--gold-deep)">Competențe specifice vizate</h4>
+    <ul>
+      <li><strong>1.2</strong> · prezentarea informațiilor dintr-un text narativ</li>
+      <li><strong>2.1</strong> · identificarea informațiilor explicite și implicite</li>
+      <li><strong>3.1</strong> · redactarea unui text scurt pe teme familiare</li>
+      <li><strong>4.4</strong> · respectarea normelor ortografice și de punctuație</li>
+    </ul>
+
+    <div class="sheet-section">
+      <h5>A. Înainte de lectură <span class="stage">5 min</span></h5>
+      <ol>
+        <li>Ai făcut vreodată o năzbâtie pentru care ți-a fost rușine după? Notează în două propoziții.</li>
+        <li>Ce înseamnă, pentru tine, „a fi copil”? Notează trei cuvinte.</li>
+      </ol>
+    </div>
+
+    <div class="sheet-section">
+      <h5>B. În timpul lecturii <span class="stage">15 min</span></h5>
+      <p style="text-align:left">Citește fragmentul. Subliniază cu două culori diferite:</p>
+      <ul>
+        <li><strong style="color:#c0392b">cu roșu</strong> — cuvinte/expresii populare pe care nu le folosești zilnic;</li>
+        <li><strong style="color:#2980b9">cu albastru</strong> — propoziții sau scene care te fac să zâmbești.</li>
+      </ul>
+    </div>
+
+    <div class="sheet-section">
+      <h5>C. După lectură — înțelegere <span class="stage">15 min</span></h5>
+      <ol>
+        <li>Cine este mătușa Mărioara și în ce relație se află cu Nică?</li>
+        <li>De ce intră Nică în cireș? Identifică în text două motive.</li>
+        <li>Cum își dă seama mătușa că cineva se află în grădina ei?</li>
+        <li>Cum se termină episodul? Ce face Nică pentru a scăpa?</li>
+        <li>Găsește o propoziție care arată că povestitorul, deși acum este adult, privește întâmplarea cu <em>umor</em>, nu cu regret.</li>
+      </ol>
+    </div>
+
+    <div class="sheet-section">
+      <h5>D. Reflecție și creație <span class="stage">10 min</span></h5>
+      <p style="text-align:left;font-style:italic">Alege una dintre cele două sarcini (5–7 rânduri):</p>
+      <ol type="a">
+        <li>Rescrie episodul din perspectiva mătușii Mărioara.</li>
+        <li>Imaginează-ți o scrisoare pe care Nică-adultul i-ar trimite-o lui Nică-copilul.</li>
+      </ol>
+    </div>
+
+    <div class="sheet-section">
+      <h5>E. Vocabular <span class="stage">temă pentru acasă</span></h5>
+      <p style="text-align:left">Caută în DEX: <em>a se zborși, hărmălaie, a se face stăpân, hojma</em>. Folosește două cuvinte în propoziții proprii.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL NICHITA -->
+<div class="modal-backdrop" id="m-nichita">
+  <div class="modal">
+    <button class="modal-close" data-close>×</button>
+    <div class="modal-tag">Fișă de lucru · clasa a VII-a · 50 min</div>
+    <h3>Nichita Stănescu — <em>„Emoție de toamnă”</em></h3>
+    <p style="color:var(--muted);font-style:italic;margin-bottom:24px">Lectură interpretativă a textului liric. Universul liric și figurile de stil.</p>
+
+    <div class="quintet" style="font-style:italic;max-width:none">
+      A venit toamna, acoperă-mi inima cu ceva,<br>
+      cu umbra unui copac sau mai bine cu umbra ta.<br><br>
+      Mă tem că n-am să te mai văd, uneori,<br>
+      că or să-mi crească aripi ascuțite până la nori,<br>
+      că ai să te ascunzi într-un ochi străin,<br>
+      și el o să se-nchidă cu o frunză de pelin.<br><br>
+      Și-atunci mă apropii de pietre și tac,<br>
+      iau cuvintele și le-nec în mare.<br>
+      Șuier luna și o răsar și o prefac<br>
+      într-o dragoste mare.
+    </div>
+
+    <h4 style="color:var(--gold-deep)">Competențe vizate</h4>
+    <ul>
+      <li><strong>2.1 / 2.2</strong> · evaluarea informațiilor și compararea perspectivelor pe marginea unui text literar</li>
+      <li><strong>3.2</strong> · redactarea unui text complex cu elemente expresive</li>
+    </ul>
+
+    <div class="sheet-section">
+      <h5>A. Înainte de lectură <span class="stage">5 min</span></h5>
+      <ol>
+        <li>Ce stare îți evocă, ție personal, cuvântul „toamnă”? Trei cuvinte.</li>
+        <li>Ai simțit vreodată nevoia să „acoperi” o emoție pentru a o proteja? Una-două propoziții.</li>
+      </ol>
+    </div>
+
+    <div class="sheet-section">
+      <h5>B. Lectură expresivă <span class="stage">10 min</span></h5>
+      <p style="text-align:left">Citește poezia de două ori — în gând, apoi cu voce tare. Marchează în text:</p>
+      <ul>
+        <li>cu un cerc — substantivele care denumesc elemente din natură;</li>
+        <li>cu o săgeată — verbele care exprimă acțiuni surprinzătoare;</li>
+        <li>cu o subliniere — versul care îți place cel mai mult.</li>
+      </ul>
+    </div>
+
+    <div class="sheet-section">
+      <h5>C. Înțelegerea textului <span class="stage">15 min</span></h5>
+      <ol>
+        <li>Cui i se adresează eul liric în primul vers? Cum îți dai seama?</li>
+        <li>De ce, în versul al doilea, eul liric preferă „umbra ta” în locul umbrei copacului?</li>
+        <li>Identifică, în strofa a doua, două temeri ale eului liric. Ce au în comun?</li>
+        <li>Ce face eul liric în ultima strofă? Cum se transformă starea inițială de teamă?</li>
+      </ol>
+    </div>
+
+    <div class="sheet-section">
+      <h5>D. Figurile de stil <span class="stage">10 min</span></h5>
+      <p style="text-align:left">Identifică figura de stil și ce sugerează, pentru fiecare vers:</p>
+      <ul style="list-style:none;padding-left:0">
+        <li style="border-left:2px solid var(--gold);padding:6px 12px;margin:8px 0"><em>„or să-mi crească aripi ascuțite până la nori”</em></li>
+        <li style="border-left:2px solid var(--gold);padding:6px 12px;margin:8px 0"><em>„o frunză de pelin” (care închide ochiul)</em></li>
+        <li style="border-left:2px solid var(--gold);padding:6px 12px;margin:8px 0"><em>„iau cuvintele și le-nec în mare”</em></li>
+        <li style="border-left:2px solid var(--gold);padding:6px 12px;margin:8px 0"><em>„Șuier luna și o răsar”</em></li>
+        <li style="border-left:2px solid var(--gold);padding:6px 12px;margin:8px 0"><em>„o prefac / într-o dragoste mare”</em></li>
+      </ul>
+    </div>
+
+    <div class="sheet-section">
+      <h5>E. Reflecție și creație <span class="stage">10 min</span></h5>
+      <ol type="a">
+        <li>Scrie o strofă proprie pornind de la formula „A venit primăvara/iarna, acoperă-mi inima cu...”. Folosește cel puțin o metaforă.</li>
+        <li>Imaginează-ți că ești eul liric. Scrie o scrisoare scurtă către persoana căreia i te adresezi.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CVINTETE -->
+<div class="modal-backdrop" id="m-cvintete">
+  <div class="modal">
+    <button class="modal-close" data-close>×</button>
+    <div class="modal-tag ai">Resursă cu IA · ChatGPT-5</div>
+    <h3>Cvintete pentru <em>Bacovia</em></h3>
+    <p style="color:var(--muted);font-style:italic;margin-bottom:24px">Activitate de fixare pentru poezia bacoviană · clasa a VII-a</p>
+
+    <h4>Descrierea resursei</h4>
+    <p>Set de exerciții de tip cvintet, folosit ca activitate de „ieșire” la finalul unei lecții despre simbolismul bacovian. Cvintetele inițiale au fost generate cu ChatGPT-5, apoi selectate, corectate și adaptate de mine pentru clasa a VII-a.</p>
+
+    <h4>Materialul didactic</h4>
+    <p style="text-align:left">Compune un cvintet pornind de la un cuvânt din „Plumb” sau „Lacustră”, urmând schema: 1 substantiv / 2 adjective / 3 verbe / 1 propoziție de 4 cuvinte / 1 sinonim.</p>
+
+    <div class="quintet">
+      <div class="quintet-title">Model nr. 1 · „plumb”</div>
+      Plumb<br>
+      greu, înghețat<br>
+      apasă, sufocă, încremenește<br>
+      Iubirea își pierde glasul.<br>
+      Tăcere.
+    </div>
+    <div class="quintet">
+      <div class="quintet-title">Model nr. 2 · „toamnă”</div>
+      Toamnă<br>
+      umedă, mohorâtă<br>
+      plouă, picură, plânge<br>
+      Orașul se închide-n sine.<br>
+      Singurătate.
+    </div>
+
+    <p style="text-align:left"><strong>Cuvinte propuse pentru cvintetul tău:</strong> <em>ploaie, lacustră, parc, vioară, fereastră, frunză.</em></p>
+
+    <h4>Promptul folosit</h4>
+    <div class="prompt-meta">Model: ChatGPT-5 (OpenAI) · 7 mai 2026</div>
+    <div class="prompt-box">„Ești profesor de limba și literatura română cu experiență la gimnaziu. Generează două cvintete-model în limba română, pornind de la simbolismul bacovian, pentru elevii de clasa a VII-a.
+
+Cerințe:
+— respectă schema clasică (1 substantiv / 2 adjective / 3 verbe / propoziție de 4 cuvinte / sinonim);
+— folosește vocabular accesibil unui elev de a VII-a;
+— pornește primul cvintet de la «plumb», al doilea de la «toamnă»;
+— transmite o stare conformă cu universul bacovian (apăsare, monotonie, claustrare urbană);
+— evită clișeele și caută o imagine vizuală/auditivă concretă.”</div>
+
+    <h4>Contribuția personală</h4>
+    <ul class="contrib-list">
+      <li><strong>Selecție și eliminare —</strong> am respins două variante: una folosea „melancolie” la versul 5, prea abstract pentru clasa a VII-a; cealaltă avea un final clișeic („Tristețe profundă”).</li>
+      <li><strong>Editare —</strong> la primul cvintet am modificat propoziția-cheie din „Iubirea se transformă în piatră” în „Iubirea își pierde glasul”, pentru că legarea de motivul tăcerii este mai didactică.</li>
+      <li><strong>Adaptare contextuală —</strong> am adăugat lista celor șase cuvinte propuse, extrase direct din textele-suport.</li>
+      <li><strong>Decizie didactică —</strong> am ales formatul cvintet (în locul haiku-ului propus de IA) pentru că schema fixă oferă elevilor un schelet clar.</li>
+      <li><strong>Verificare lingvistică —</strong> am corectat acordurile și diacriticele.</li>
+    </ul>
+
+    <h4>Notă privind transparența</h4>
+    <p style="font-style:italic">La utilizarea efectivă cu elevii, voi prezenta cvintetele drept „modele construite cu ajutorul unei aplicații de IA și apoi adaptate de mine”. Consider important ca elevii să înțeleagă, de la această vârstă, că IA este un instrument care se folosește critic, nu un autor independent.</p>
+  </div>
+</div>
+
+<!-- MODAL QUIZ -->
+<div class="modal-backdrop" id="m-quiz">
+  <div class="modal">
+    <button class="modal-close" data-close>×</button>
+    <div class="modal-tag ai">Resursă cu IA · Claude</div>
+    <h3>Quiz „<em>Cine spune?</em>”</h3>
+    <p style="color:var(--muted);font-style:italic;margin-bottom:24px">8 itemi pentru „Amintiri din copilărie” · clasa a V-a · gata de încărcat în Kahoot</p>
+
+    <h4>Descrierea resursei</h4>
+    <p>Quiz cu 8 itemi de tip alegere multiplă, construit pentru a fi încărcat în Kahoot sau Wordwall ca activitate de fixare la finalul unității despre <em>Amintiri din copilărie</em>. Itemii au fost generați cu Claude, apoi corectați, completați și reorganizați de mine în ordinea dificultății.</p>
+
+    <h4>Itemii (versiunea finală)</h4>
+    <p style="font-style:italic;color:var(--muted);font-size:14px">Răspunsul corect e marcat cu ✓.</p>
+
+    <div class="quiz-item">
+      <div class="q"><span class="num">I.</span>Cine spune: „Hai și noi la furat cireșe, măi Nică”?</div>
+      <ul>
+        <li data-letter="a)">Smărăndița popii</li>
+        <li data-letter="b)" class="correct">Verișoara Mărioara</li>
+        <li data-letter="c)">Mătușa Mărioara</li>
+        <li data-letter="d)">Nică însuși, în gând</li>
+      </ul>
+    </div>
+    <div class="quiz-item">
+      <div class="q"><span class="num">II.</span>Cine îi face lui Nică „pupăza din tei” o problemă morală?</div>
+      <ul>
+        <li data-letter="a)" class="correct">O femeie care vrea să o cumpere pentru copiii ei</li>
+        <li data-letter="b)">Mătușa Mărioara</li>
+        <li data-letter="c)">Tatăl lui Nică</li>
+        <li data-letter="d)">Părintele Ioan</li>
+      </ul>
+    </div>
+    <div class="quiz-item">
+      <div class="q"><span class="num">III.</span>În ce loc se ascunde Nică în episodul „La cireșe”?</div>
+      <ul>
+        <li data-letter="a)">În podul casei</li>
+        <li data-letter="b)" class="correct">Într-un lan de cânepă</li>
+        <li data-letter="c)">În clopotniță</li>
+        <li data-letter="d)">În pivniță</li>
+      </ul>
+    </div>
+    <div class="quiz-item">
+      <div class="q"><span class="num">IV.</span>Cine este descris drept „om aspru și cu nărav”?</div>
+      <ul>
+        <li data-letter="a)" class="correct">Bădița Vasile, dascălul</li>
+        <li data-letter="b)">Părintele Ioan</li>
+        <li data-letter="c)">Tatăl lui Nică, Ștefan a Petrei</li>
+        <li data-letter="d)">Bunicul David Creangă</li>
+      </ul>
+    </div>
+    <div class="quiz-item">
+      <div class="q"><span class="num">V.</span>Ce este „Calul Bălan” la școala din Humulești?</div>
+      <ul>
+        <li data-letter="a)">O nuia de mesteacăn</li>
+        <li data-letter="b)" class="correct">O scândură pe care erau așezați copiii pentru a fi bătuți</li>
+        <li data-letter="c)">Un bici împletit</li>
+        <li data-letter="d)">Un cal adevărat al bădiței Vasile</li>
+      </ul>
+    </div>
+    <div class="quiz-item">
+      <div class="q"><span class="num">VI.</span>Cine spune: „Tot satul s-a strâns la noi în ogradă, și mama nici că mă lasă din ochi”?</div>
+      <ul>
+        <li data-letter="a)">Smărănda Creangă</li>
+        <li data-letter="b)" class="correct">Nică, povestitorul</li>
+        <li data-letter="c)">Goe</li>
+        <li data-letter="d)">Un vecin</li>
+      </ul>
+    </div>
+    <div class="quiz-item">
+      <div class="q"><span class="num">VII.</span>De ce se ascunde Nică în pod cu o oală pe cap?</div>
+      <ul>
+        <li data-letter="a)" class="correct">Pentru că mama îl prinde că a fugit de la treburi și se teme de pedeapsă</li>
+        <li data-letter="b)">Pentru că vrea să îi facă o farsă mătușii</li>
+        <li data-letter="c)">Pentru că plouă afară</li>
+        <li data-letter="d)">Pentru că se joacă de-a v-ați ascunselea</li>
+      </ul>
+    </div>
+    <div class="quiz-item">
+      <div class="q"><span class="num">VIII.</span>Care afirmație despre povestitor este adevărată?</div>
+      <ul>
+        <li data-letter="a)">Povestitorul este Nică-copilul, care relatează în timp real</li>
+        <li data-letter="b)" class="correct">Povestitorul este Nică-adultul, care își amintește cu duioșie și umor</li>
+        <li data-letter="c)">Povestitorul este un personaj din afara familiei Creangă</li>
+        <li data-letter="d)">Povestitorul este Smărănda</li>
+      </ul>
+    </div>
+
+    <h4>Promptul folosit</h4>
+    <div class="prompt-meta">Model: Claude (Anthropic) · 7 mai 2026</div>
+    <div class="prompt-box">„Ești profesor de limba română la gimnaziu. Construiește un quiz cu 10 itemi cu alegere multiplă (4 variante, una corectă) pentru elevii de clasa a V-a, pe baza fragmentelor canonice din «Amintiri din copilărie»: «La cireșe», «La scăldat», «Pupăza din tei» și capitolul despre școala de la Humulești.
+
+Constrângeri:
+— itemii să verifice atât informații explicite, cât și două inferențe;
+— distractorii să fie plauzibili, nu absurzi;
+— include un item care cere distincția dintre Nică-copilul și Nică-adultul povestitor;
+— evită citatele inventate;
+— marchează clar răspunsul corect și oferă un scurt comentariu pentru profesor.”</div>
+
+    <h4>Contribuția personală</h4>
+    <ul class="contrib-list">
+      <li><strong>Verificare faptică —</strong> am eliminat un item în care IA atribuia o replică „lui Goe” — personaj din altă operă, din alt autor (Caragiale). Am eliminat încă unul care confunda episodul „La cireșe” cu „La scăldat”.</li>
+      <li><strong>Reformularea citatelor —</strong> la primul item, IA propusese un citat care nu apare ca atare în text. L-am reformulat ca parafrază, păstrând spiritul scenei.</li>
+      <li><strong>Reordonare după dificultate —</strong> de la cel mai concret (cine, unde) la cel mai abstract (distincția povestitor-copil / povestitor-adult).</li>
+      <li><strong>Adaptare la mediul digital —</strong> formulări reduse la sub 120 de caractere pentru compatibilitate Kahoot.</li>
+      <li><strong>Decizia pedagogică —</strong> quiz-ul nu va fi evaluare sumativă, ci activitate de gamificare la final de unitate.</li>
+    </ul>
+
+    <h4>Notă privind transparența</h4>
+    <p style="font-style:italic">Pe slide-ul de introducere al quiz-ului, voi menționa elevilor că „întrebările au fost pregătite cu ajutorul unei aplicații de inteligență artificială și apoi verificate cuvânt cu cuvânt în textul lui Creangă”.</p>
+  </div>
+</div>
+
+<script>
+  // Modal handling
+  document.querySelectorAll('[data-modal]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const id=btn.getAttribute('data-modal');
+      const m=document.getElementById(id);
+      if(m){m.classList.add('open');document.body.style.overflow='hidden';}
+    });
+  });
+  document.querySelectorAll('[data-close]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      btn.closest('.modal-backdrop').classList.remove('open');
+      document.body.style.overflow='';
+    });
+  });
+  document.querySelectorAll('.modal-backdrop').forEach(bd=>{
+    bd.addEventListener('click',e=>{
+      if(e.target===bd){bd.classList.remove('open');document.body.style.overflow='';}
+    });
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){
+      document.querySelectorAll('.modal-backdrop.open').forEach(m=>m.classList.remove('open'));
+      document.body.style.overflow='';
+    }
+  });
+
+  // Mobile menu
+  const sidebar=document.getElementById('sidebar');
+  const toggle=document.getElementById('menuToggle');
+  if(toggle){
+    toggle.addEventListener('click',()=>sidebar.classList.toggle('open'));
+    sidebar.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>sidebar.classList.remove('open')));
+  }
+
+  // Active TOC on scroll
+  const sections=document.querySelectorAll('section[id]');
+  const links=document.querySelectorAll('nav.toc a');
+  const setActive=()=>{
+    let cur='';
+    sections.forEach(s=>{
+      const top=s.getBoundingClientRect().top;
+      if(top<200) cur=s.id;
+    });
+    links.forEach(l=>{
+      l.classList.toggle('active',l.getAttribute('href')==='#'+cur);
+    });
+  };
+  window.addEventListener('scroll',setActive,{passive:true});
+  setActive();
+
+  // Reveal on scroll
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});
+  },{threshold:0.08});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
